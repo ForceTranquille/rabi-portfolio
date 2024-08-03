@@ -8,28 +8,28 @@ const services = [
     num: "01",
     title: "Web Development",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque tenetur.",
+      "We offer custom web development services, including personalized website creation, robust e-commerce solutions, and SEO optimization to enhance your online visibility.",
     href: "",
   },
   {
     num: "02",
     title: "Desktop Development",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque tenetur.",
+      "We offer custom desktop development services, including the creation of high-performance applications for Windows and macOS, and the modernization of legacy systems to enhance functionality and user experience.",
     href: "",
   },
   {
     num: "03",
     title: "Mobile Development",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque tenetur.",
+      "We offer custom Android mobile development services, including the creation of high-performance applications tailored to your business needs, and the integration of advanced features to enhance user experience.",
     href: "",
   },
   {
     num: "04",
     title: "Cloud Development",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque tenetur.",
+      "We provide Salesforce cloud development, including custom CRM solutions and seamless system integration to enhance your business operations.",
     href: "",
   },
 ];

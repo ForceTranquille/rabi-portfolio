@@ -18,7 +18,7 @@ import { FaJava } from "react-icons/fa6";
 const about = {
   title: "About me",
   description:
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates quibusdam, sunt explicabo inventore.",
+    "Full stack programmer analyst and C# expert with many years of experience in designing, developing and maintaining comprehensive software solutions. I have extensive expertise in all phases of the software development life cycle. My versatility allows me to easily navigate between front-end and back-end development, using the latest technology and best practices to provide robust and scalable solutions.",
   info: [
     {
       fieldName: "Name",
@@ -60,17 +60,17 @@ const experience = {
   icon: "/assets/resume/badge.svg",
   title: "My experience",
   description:
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates quibusdam, sunt explicabo inventore.",
+    "I have over 12 years' experience in IT development, specializing in C# and Java.",
   items: [
     {
       company: "Telus Health",
-      position: "Intermediate System Web Developper",
-      duration: "2023 - 2004",
+      position: "Intermediate System Web Developper II",
+      duration: "2023 - 2024",
     },
     {
-      company: "LifeWorks, formerly known as Morneau Shepell",
+      company: "Solutions Mieux-être LifeWorks",
       position: "Intermediate System Web Developper",
-      duration: "2021 - 2003",
+      duration: "2021 - 2023",
     },
     {
       company: "Novitek International",
@@ -78,9 +78,9 @@ const experience = {
       duration: "2021",
     },
     {
-      company: "DSITI",
+      company: "Office Government",
       position: "Part-Time Analyst-Programer",
-      duration: "2007 -2018",
+      duration: "2007 - 2018",
     },
 
   ],

@@ -30,7 +30,7 @@ const info = [
   {
     icon: <FaMapMarkerAlt />,
     title: "Address",
-    description: "Montréal, Quebec, Canada",
+    description: "Montréal, Québec, Canada",
   },
 ];
 

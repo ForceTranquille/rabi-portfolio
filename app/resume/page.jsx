@@ -108,6 +108,11 @@ const education = {
       degree: "CCNA certification",
       duration: "2006",
     },
+    {
+      institution: "Lycée Descartes - Rabat, Maroc",
+      degree: "DEC in Human Sciences",
+      duration: "2004",
+    },
 
   ],
 };

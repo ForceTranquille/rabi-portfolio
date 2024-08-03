@@ -30,7 +30,7 @@ const info = [
   {
     icon: <FaMapMarkerAlt />,
     title: "Address",
-    description: "2201 route 337, Sainte-Julienne J0K 2T0",
+    description: "Montréal, Quebec, Canada",
   },
 ];
 

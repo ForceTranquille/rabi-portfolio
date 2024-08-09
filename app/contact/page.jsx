@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import emailjs from 'emailjs-com';
 
 import {
   Select,
@@ -36,6 +37,17 @@ const info = [
 
 import { motion } from "framer-motion";
 
+const sendEmail = (e) => {
+  e.preventDefault();
+
+  emailjs.sendForm('service_1syp4bs', 'template_2lt1hvc', e.target, 'e8NBBNVhvWRAJ6J66')
+    .then((result) => {
+        console.log(result.text);
+    }, (error) => {
+        console.log(error.text);
+    });
+};
+
 const Contact = () => {
   return (
     <motion.section
@@ -50,7 +62,7 @@ const Contact = () => {
         <div className="flex flex-col xl:flex-row gap-[30px]">
           {/* form */}
           <div className="xl:w-[54%] order-2 xl:order-none">
-            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
+            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={sendEmail}>
               <h3 className="text-4xl text-accent">Let's work together</h3>
               <p className="text-white/60">
                 Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eum
@@ -58,33 +70,34 @@ const Contact = () => {
               </p>
               {/* input */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="firstname" placeholder="Firstname" />
-                <Input type="lastname" placeholder="Lastname" />
-                <Input type="email" placeholder="Email address" />
-                <Input type="phone" placeholder="Phone number" />
+                <Input type="text" name="firstname" placeholder="Firstname" />
+                <Input type="text" name="lastname" placeholder="Lastname" />
+                <Input type="email" name="email" placeholder="Email address" />
+                <Input type="tel" name="phone" placeholder="Phone number" />
               </div>
               {/* select */}
-              <Select>
+              <Select name="service">
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select a service" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
                     <SelectLabel>Select a service</SelectLabel>
-                    <SelectItem value="est">Web Development</SelectItem>
-                    <SelectItem value="cst">Desktop Development</SelectItem>
-                    <SelectItem value="mst">Cloud Development</SelectItem>
-                    <SelectItem value="dst">Mobile Development</SelectItem>
+                    <SelectItem value="web">Web Development</SelectItem>
+                    <SelectItem value="desktop">Desktop Development</SelectItem>
+                    <SelectItem value="cloud">Cloud Development</SelectItem>
+                    <SelectItem value="mobile">Mobile Development</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
               {/* textarea */}
               <Textarea
+                name="message"
                 className="h-[200px]"
                 placeholder="Type your message here."
               />
               {/* btn */}
-              <Button size="md" className="max-w-40">
+              <Button size="md" className="max-w-40" type="submit">
                 Send message
               </Button>
             </form>

@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import emailjs from 'emailjs-com';
-
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import {
   Select,
   SelectContent,
@@ -49,6 +50,7 @@ const sendEmail = (e) => {
 };
 
 const Contact = () => {
+  const notify = () => toast.success('Message sent successfully!');
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -97,9 +99,10 @@ const Contact = () => {
                 placeholder="Type your message here."
               />
               {/* btn */}
-              <Button size="md" className="max-w-40" type="submit">
+              <Button size="md" className="max-w-40" type="submit" onClick={notify}>
                 Send message
               </Button>
+              <ToastContainer />
             </form>
           </div>
           {/* info */}

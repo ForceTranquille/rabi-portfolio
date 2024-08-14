@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import React, { useState } from "react";
+import ReactPlayer from "react-player";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/tooltip";
 
 import Link from "next/link";
-import Image from "next/image";
 import WorkSliderBtns from "@/components/ui/WorkSliderBtns";
 
 const projects = [
@@ -27,7 +27,7 @@ const projects = [
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
     stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
-    image: "/assets/work/thumb1.png",
+    video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",
   },
@@ -38,7 +38,7 @@ const projects = [
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
     stack: [{ name: "Next.js" }, { name: "Tailwind.css" }, { name: "Node.js" }],
-    image: "/assets/work/thumb2.png",
+    video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",
   },
@@ -49,7 +49,7 @@ const projects = [
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
     stack: [{ name: "Next.js" }, { name: "Tailwind.css" }],
-    image: "/assets/work/thumb3.png",
+    video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",
   },
@@ -146,13 +146,15 @@ const Work = () => {
                     <div className="h-[460px] relative group flex justify-center items-center bg-pink-50/20">
                       {/* overlay */}
                       <div className="absolute top-0 bottom-0 w-full h-full bg-black/10 z-10"></div>
-                      {/* image */}
+                      {/* video */}
                       <div className="relative w-full h-full">
-                        <Image
-                          src={project.image}
-                          fill
-                          className="object-cover"
-                          alt=""
+                        <ReactPlayer
+                          url={project.video}
+                          width="100%"
+                          height="100%"
+                          controls={true}
+                          playing={true}
+                          muted={true}
                         />
                       </div>
                     </div>

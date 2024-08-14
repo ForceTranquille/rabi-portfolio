@@ -43,14 +43,15 @@ const sendEmail = (e) => {
 
   emailjs.sendForm('service_1syp4bs', 'template_2lt1hvc', e.target, 'e8NBBNVhvWRAJ6J66')
     .then((result) => {
-        console.log(result.text);
+        console.log('SUCCESS!', result.status, result.text);
+        toast.success('Message sent successfully!');
     }, (error) => {
-        console.log(error.text);
+        console.log('FAILED...', error.text);
+        toast.error('Failed to send message.');
     });
 };
 
 const Contact = () => {
-  const notify = () => toast.success('Message sent successfully!');
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -99,7 +100,7 @@ const Contact = () => {
                 placeholder="Type your message here."
               />
               {/* btn */}
-              <Button size="md" className="max-w-40" type="submit" onClick={notify}>
+              <Button size="md" className="max-w-40" type="submit">
                 Send message
               </Button>
               <ToastContainer />

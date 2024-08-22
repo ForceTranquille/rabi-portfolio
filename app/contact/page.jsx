@@ -1,5 +1,6 @@
 "use client";
 
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -38,10 +39,8 @@ const info = [
 
 import { motion } from "framer-motion";
 
-const sendEmail = (e) => {
-  e.preventDefault();
-
-  emailjs.sendForm('service_1syp4bs', 'template_2lt1hvc', e.target, 'e8NBBNVhvWRAJ6J66')
+const sendEmail = (data) => {
+  emailjs.send('service_1syp4bs', 'template_2lt1hvc', data, 'e8NBBNVhvWRAJ6J66')
     .then((result) => {
         console.log('SUCCESS!', result.status, result.text);
         toast.success('Message sent successfully!');
@@ -52,6 +51,12 @@ const sendEmail = (e) => {
 };
 
 const Contact = () => {
+  const { register, handleSubmit, formState: { errors }, setValue } = useForm();
+
+  const handleSelectChange = (value) => {
+    setValue("service", value, { shouldValidate: true });
+  };
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -65,7 +70,7 @@ const Contact = () => {
         <div className="flex flex-col xl:flex-row gap-[30px]">
           {/* form */}
           <div className="xl:w-[54%] order-2 xl:order-none">
-            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={sendEmail}>
+            <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={handleSubmit(sendEmail)}>
               <h3 className="text-4xl text-accent">Let's work together</h3>
               <p className="text-white/60">
               We are excited to collaborate with you! Whether you have a project in mind or need our services, 
@@ -73,13 +78,17 @@ const Contact = () => {
               </p>
               {/* input */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="text" name="firstname" placeholder="Firstname" />
-                <Input type="text" name="lastname" placeholder="Lastname" />
-                <Input type="email" name="email" placeholder="Email address" />
-                <Input type="tel" name="phone" placeholder="Phone number" />
+                <Input type="text" name="firstname" placeholder="Firstname" {...register("firstname", { required: "Firstname is required" })} />
+                {errors.firstname && <span className="text-red-500">{errors.firstname.message}</span>}
+                <Input type="text" name="lastname" placeholder="Lastname" {...register("lastname", { required: "Lastname is required" })} />
+                {errors.lastname && <span className="text-red-500">{errors.lastname.message}</span>}
+                <Input type="email" name="email" placeholder="Email address" {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+$/i, message: "Invalid email address" } })} />
+                {errors.email && <span className="text-red-500">{errors.email.message}</span>}
+                <Input type="tel" name="phone" placeholder="Phone number" {...register("phone", { required: "Phone number is required", pattern: { value: /^[0-9]+$/, message: "Invalid phone number" } })} />
+                {errors.phone && <span className="text-red-500">{errors.phone.message}</span>}
               </div>
               {/* select */}
-              <Select name="service">
+              <Select name="service" onValueChange={handleSelectChange}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select a service" />
                 </SelectTrigger>
@@ -93,12 +102,15 @@ const Contact = () => {
                   </SelectGroup>
                 </SelectContent>
               </Select>
+              {errors.service && <span className="text-red-500">{errors.service.message}</span>}
               {/* textarea */}
               <Textarea
                 name="message"
                 className="h-[200px]"
                 placeholder="Type your message here."
+                {...register("message", { required: "Message is required" })}
               />
+              {errors.message && <span className="text-red-500">{errors.message.message}</span>}
               {/* btn */}
               <Button size="md" className="max-w-40" type="submit">
                 Send message

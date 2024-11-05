@@ -22,7 +22,7 @@ import WorkSliderBtns from "@/components/ui/WorkSliderBtns";
 const projects = [
   {
     num: "01",
-    category: "frontend",
+    category: "Front End",
     title: "project 1",
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
@@ -33,22 +33,22 @@ const projects = [
   },
   {
     num: "02",
-    category: "fullstack",
+    category: "Back End",
     title: "project 2",
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }, { name: "Node.js" }],
+    stack: [{ name: "Mongo DB" }, { name: "Express" }, { name: "Node.js" }],
     video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",
   },
   {
     num: "03",
-    category: "frontend",
+    category: "Full Stack",
     title: "project 3",
     description:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
-    stack: [{ name: "Next.js" }, { name: "Tailwind.css" }],
+    stack: [{ name: "ASP.NET Core" }, { name: "SQL" }],
     video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",

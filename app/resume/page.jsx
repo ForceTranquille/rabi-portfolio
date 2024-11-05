@@ -95,12 +95,13 @@ const education = {
   items: [
     {
       institution: "Collège de Bois-de-Boulogne - Montréal",
-      degree: "Full Stack Development",
+      degree: "AEC Analyste Programmeur",
       duration: "2019 - 2021",
     },
     {
       institution: "OFPPT - Rabat, Maroc",
-      degree: "Software Development",
+
+      degree: "DEC Technique Informatique",
       duration: "2009 - 2011",
     },
     {

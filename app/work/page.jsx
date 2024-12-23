@@ -26,7 +26,7 @@ const projects = [
     title: "todolist",
     description:
       "projet todolist avec Angular version 17",
-    stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
+    stack: [{ name: "Angular" }],
     video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "https://angular-todolist-ruby.vercel.app/",
     github: "https://github.com/ForceTranquille/Angular_todolist",

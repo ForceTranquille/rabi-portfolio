@@ -23,13 +23,13 @@ const projects = [
   {
     num: "01",
     category: "Front End",
-    title: "project 1",
+    title: "todolist",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
+      "projet todolist avec Angular version 17",
     stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
     video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
-    live: "",
-    github: "",
+    live: "https://angular-todolist-ruby.vercel.app/",
+    github: "https://github.com/ForceTranquille/Angular_todolist",
   },
   {
     num: "02",

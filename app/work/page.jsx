@@ -34,10 +34,10 @@ const projects = [
   {
     num: "02",
     category: "Back End",
-    title: "project 2",
+    title: "Online Banking",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate magnam modi.",
-    stack: [{ name: "Mongo DB" }, { name: "Express" }, { name: "Node.js" }],
+      "Back End: Spring Boot, Spring Security 4, Spring Data, Hibernate. Front End : Thymeleaf, Boostrap, Javascript/JQuery",
+    stack: [{ name: "JAVA" }, { name: "Angular" }, { name: "MySQL" }],
     video: "https://www.youtube.com/watch?v=dVCHcU--9aI", // Add your YouTube video URL here
     live: "",
     github: "",
